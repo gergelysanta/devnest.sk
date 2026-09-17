@@ -89,8 +89,9 @@ APPS = [
         "card": "Point it at a folder or a whole drive and it lays out every picture, "
                 "video, recording and document on it, in the order they were made. For "
                 "when you know the date but not the folder.",
-        # TODO: swap in the real product URL once the listing is live.
-        "store": "https://apps.apple.com/app/assetscout",
+        # No country code, so the link opens the visitor's own storefront.
+        # On a Mac, site.js turns it into macappstore:// (setupStoreLinks).
+        "store": "https://apps.apple.com/app/assetscout/id6809212223",
     },
 ]
 

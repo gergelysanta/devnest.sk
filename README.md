@@ -223,7 +223,7 @@ swiftc -O tools/og.swift -o /tmp/og && /tmp/og assets/img/brand/og.png
 
 ## Before it goes live
 
-Four things are still open:
+Three things are still open:
 
 1. **The TestFlight link.** The beta buttons on the full Tracktiv page point at
    `mailto:support@devnest.sk`. Swap in the public TestFlight URL — it appears
@@ -234,11 +234,7 @@ Four things are still open:
    captures were retaken on sample media, and the inspector prints the path
    under a made-up `/Users/johndoe`. Check both sets before publishing, and
    retake anything that should not be public.
-3. **The App Store link.** Every AssetScout badge points at
-   `https://apps.apple.com/app/assetscout`, which is a guess. Swap in the real
-   product URL: it is `store` in `APPS` in `tools/chrome.py`, marked `TODO`.
-   Then run the script.
-4. **Four figures the manual has no picture for**: the scan control while a scan
+3. **Four figures the manual has no picture for**: the scan control while a scan
    runs, the two settings panes, and the *Show Skipped Files* sheet. Each needs a
    light and a dark capture of the same window.
 

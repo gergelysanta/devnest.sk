@@ -4,7 +4,7 @@
    the appearance switch, the header, the apps menu, the manual's sidebar and
    its "On this page", the scroll reveals, the numbers that count up, the
    pointer parallax on the home stage, the drift of a figure as it goes by,
-   and where the folders land in a drop scene.
+   where the folders land in a drop scene, and the store links on a Mac.
    ========================================================================== */
 
 (function () {
@@ -561,6 +561,30 @@
     }
 
     /* ----------------------------------------------------------------------
+       Store badges open the Mac App Store itself
+
+       The badge's href is the https address of the listing, so it works
+       everywhere: on a phone, on Windows, and without JavaScript. On a Mac
+       the same address with the macappstore:// scheme opens the App Store
+       app straight away, instead of a web page with a second button on it.
+       target="_blank" goes, because a custom scheme in a new tab leaves an
+       empty tab behind.
+
+       An iPad in desktop mode also says "Mac" in navigator.platform. It has
+       a touch screen, and a Mac does not, so maxTouchPoints tells them apart.
+       ---------------------------------------------------------------------- */
+
+    function setupStoreLinks() {
+        var mac = /Mac/.test(navigator.platform) && navigator.maxTouchPoints < 2;
+        if (!mac) return;
+
+        each(document.querySelectorAll('.store-badge[href^="https://apps.apple.com/"]'), function (a) {
+            a.href = a.href.replace(/^https:/, "macappstore:");
+            a.removeAttribute("target");
+        });
+    }
+
+    /* ----------------------------------------------------------------------
        Footer year
        ---------------------------------------------------------------------- */
 
@@ -585,6 +609,7 @@
         setupParallax();
         setupSettle();
         setupDropscene();
+        setupStoreLinks();
         setupYear();
     }
 
