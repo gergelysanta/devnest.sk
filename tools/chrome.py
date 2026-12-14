@@ -65,6 +65,21 @@ ORIGIN = "https://devnest.sk"
 # of them all come from it (see the store-badge component).
 APPS = [
     {
+        "id": "pettery",
+        "name": "Pettery",
+        "url": "/apps/pettery/",
+        "icon": "/assets/img/apps/pettery/icon-256.png",
+        "icon_dark": "/assets/img/apps/pettery/icon-256-dark.png",
+        # Not in the App Store yet, so there is no `store` link and no badge.
+        # Add `store` here when the listing exists.
+        "state": "building",
+        "state_label": "Coming soon",
+        "summary": "Your pets' papers and health, in one place.",
+        "card": "A card for every pet: its chip and passport, its vaccinations, treatments "
+                "and medications, and the people around it. Shared with your family "
+                "through iCloud, on iPhone, iPad and Mac.",
+    },
+    {
         "id": "tracktiv",
         "name": "Tracktiv",
         "url": "/apps/tracktiv/",
@@ -93,21 +108,6 @@ APPS = [
         # No country code, so the link opens the visitor's own storefront.
         # On a Mac, site.js turns it into macappstore:// (setupStoreLinks).
         "store": "https://apps.apple.com/app/assetscout/id6809212223",
-    },
-    {
-        "id": "pettery",
-        "name": "Pettery",
-        "url": "/apps/pettery/",
-        "icon": "/assets/img/apps/pettery/icon-256.png",
-        "icon_dark": "/assets/img/apps/pettery/icon-256-dark.png",
-        # Not in the App Store yet, so there is no `store` link and no badge.
-        # Add `store` here when the listing exists.
-        "state": "building",
-        "state_label": "Coming soon",
-        "summary": "Your pets' papers and health, in one place.",
-        "card": "A card for every pet: its chip and passport, its vaccinations, treatments "
-                "and medications, and the people around it. Shared with your family "
-                "through iCloud, on iPhone, iPad and Mac.",
     },
 ]
 

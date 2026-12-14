@@ -67,6 +67,17 @@
                     Apps<span class="chev" aria-hidden="true"></span>
                 </button>
                 <div class="menu__panel" id="apps-menu" hidden>
+                    <a class="menu__row" href="/apps/pettery/">
+                        <picture class="appicon menu__icon">
+                            <source data-dark-source media="(prefers-color-scheme: dark)"
+                                    srcset="/assets/img/apps/pettery/icon-256-dark.png">
+                            <img src="/assets/img/apps/pettery/icon-256.png" alt="" width="30" height="30" loading="lazy">
+                        </picture>
+                        <span class="menu__text">
+                            <span class="menu__name">Pettery<em class="dot dot--building"></em></span>
+                            <span class="menu__sub">Your pets' papers and health, in one place.</span>
+                        </span>
+                    </a>
                     <a class="menu__row" href="/apps/tracktiv/">
                         <img class="appicon menu__icon" src="/assets/img/apps/tracktiv/icon-256.png" alt="" width="30" height="30" loading="lazy">
                         <span class="menu__text">
@@ -83,17 +94,6 @@
                         <span class="menu__text">
                             <span class="menu__name">AssetScout<em class="dot dot--shipping"></em></span>
                             <span class="menu__sub">Finds the file when you know the date, not the folder.</span>
-                        </span>
-                    </a>
-                    <a class="menu__row" href="/apps/pettery/">
-                        <picture class="appicon menu__icon">
-                            <source data-dark-source media="(prefers-color-scheme: dark)"
-                                    srcset="/assets/img/apps/pettery/icon-256-dark.png">
-                            <img src="/assets/img/apps/pettery/icon-256.png" alt="" width="30" height="30" loading="lazy">
-                        </picture>
-                        <span class="menu__text">
-                            <span class="menu__name">Pettery<em class="dot dot--building"></em></span>
-                            <span class="menu__sub">Your pets' papers and health, in one place.</span>
                         </span>
                     </a>
                 </div>
@@ -124,6 +124,17 @@
     <div class="sheet" id="nav-sheet" data-nav-sheet hidden>
         <div class="wrap sheet__inner">
             <p class="sheet__head">Apps</p>
+            <a class="menu__row" href="/apps/pettery/">
+                <picture class="appicon menu__icon">
+                    <source data-dark-source media="(prefers-color-scheme: dark)"
+                            srcset="/assets/img/apps/pettery/icon-256-dark.png">
+                    <img src="/assets/img/apps/pettery/icon-256.png" alt="" width="30" height="30" loading="lazy">
+                </picture>
+                <span class="menu__text">
+                    <span class="menu__name">Pettery<em class="dot dot--building"></em></span>
+                    <span class="menu__sub">Your pets' papers and health, in one place.</span>
+                </span>
+            </a>
             <a class="menu__row" href="/apps/tracktiv/">
                 <img class="appicon menu__icon" src="/assets/img/apps/tracktiv/icon-256.png" alt="" width="30" height="30" loading="lazy">
                 <span class="menu__text">
@@ -140,17 +151,6 @@
                 <span class="menu__text">
                     <span class="menu__name">AssetScout<em class="dot dot--shipping"></em></span>
                     <span class="menu__sub">Finds the file when you know the date, not the folder.</span>
-                </span>
-            </a>
-            <a class="menu__row" href="/apps/pettery/">
-                <picture class="appicon menu__icon">
-                    <source data-dark-source media="(prefers-color-scheme: dark)"
-                            srcset="/assets/img/apps/pettery/icon-256-dark.png">
-                    <img src="/assets/img/apps/pettery/icon-256.png" alt="" width="30" height="30" loading="lazy">
-                </picture>
-                <span class="menu__text">
-                    <span class="menu__name">Pettery<em class="dot dot--building"></em></span>
-                    <span class="menu__sub">Your pets' papers and health, in one place.</span>
                 </span>
             </a>
             <p class="sheet__head">DevNest</p>
@@ -270,49 +270,7 @@
 
         <div class="appgrid">
             <!-- chrome:app-cards -->
-            <a class="appcard reveal" href="/apps/tracktiv/" data-app="tracktiv">
-                <div class="appcard__top">
-                    <img class="appicon appcard__icon" src="/assets/img/apps/tracktiv/icon-256.png" alt="" width="46" height="46">
-                    <div>
-                        <div class="appcard__name">Tracktiv</div>
-                        <div class="appcard__state"><em class="dot dot--building"></em>Coming soon</div>
-                    </div>
-                </div>
-                <p class="appcard__body">
-                    A time tracker for people who keep multiple projects going at once. It records the
-                    working day while it happens and shows it back to you in the evening. We are
-                    finishing it now.
-                </p>
-                <span class="appcard__go">
-                    Look at Tracktiv
-                    <svg aria-hidden="true"><use href="/assets/img/icons.svg#arrow"></use></svg>
-                </span>
-            </a>
-
-            <a class="appcard reveal" href="/apps/assetscout/" data-app="assetscout" style="--delay: 80ms">
-                <div class="appcard__top">
-                    <picture class="appicon appcard__icon">
-                        <source data-dark-source media="(prefers-color-scheme: dark)"
-                                srcset="/assets/img/apps/assetscout/icon-dark.svg">
-                        <img src="/assets/img/apps/assetscout/icon.svg" alt="" width="46" height="46">
-                    </picture>
-                    <div>
-                        <div class="appcard__name">AssetScout</div>
-                        <div class="appcard__state"><em class="dot dot--shipping"></em>App Store</div>
-                    </div>
-                </div>
-                <p class="appcard__body">
-                    Point it at a folder or a whole drive and it lays out every picture, video,
-                    recording and document on it, in the order they were made. For when you know the
-                    date but not the folder.
-                </p>
-                <span class="appcard__go">
-                    Look at AssetScout
-                    <svg aria-hidden="true"><use href="/assets/img/icons.svg#arrow"></use></svg>
-                </span>
-            </a>
-
-            <a class="appcard reveal" href="/apps/pettery/" data-app="pettery" style="--delay: 160ms">
+            <a class="appcard reveal" href="/apps/pettery/" data-app="pettery">
                 <div class="appcard__top">
                     <picture class="appicon appcard__icon">
                         <source data-dark-source media="(prefers-color-scheme: dark)"
@@ -331,6 +289,48 @@
                 </p>
                 <span class="appcard__go">
                     Look at Pettery
+                    <svg aria-hidden="true"><use href="/assets/img/icons.svg#arrow"></use></svg>
+                </span>
+            </a>
+
+            <a class="appcard reveal" href="/apps/tracktiv/" data-app="tracktiv" style="--delay: 80ms">
+                <div class="appcard__top">
+                    <img class="appicon appcard__icon" src="/assets/img/apps/tracktiv/icon-256.png" alt="" width="46" height="46">
+                    <div>
+                        <div class="appcard__name">Tracktiv</div>
+                        <div class="appcard__state"><em class="dot dot--building"></em>Coming soon</div>
+                    </div>
+                </div>
+                <p class="appcard__body">
+                    A time tracker for people who keep multiple projects going at once. It records the
+                    working day while it happens and shows it back to you in the evening. We are
+                    finishing it now.
+                </p>
+                <span class="appcard__go">
+                    Look at Tracktiv
+                    <svg aria-hidden="true"><use href="/assets/img/icons.svg#arrow"></use></svg>
+                </span>
+            </a>
+
+            <a class="appcard reveal" href="/apps/assetscout/" data-app="assetscout" style="--delay: 160ms">
+                <div class="appcard__top">
+                    <picture class="appicon appcard__icon">
+                        <source data-dark-source media="(prefers-color-scheme: dark)"
+                                srcset="/assets/img/apps/assetscout/icon-dark.svg">
+                        <img src="/assets/img/apps/assetscout/icon.svg" alt="" width="46" height="46">
+                    </picture>
+                    <div>
+                        <div class="appcard__name">AssetScout</div>
+                        <div class="appcard__state"><em class="dot dot--shipping"></em>App Store</div>
+                    </div>
+                </div>
+                <p class="appcard__body">
+                    Point it at a folder or a whole drive and it lays out every picture, video,
+                    recording and document on it, in the order they were made. For when you know the
+                    date but not the folder.
+                </p>
+                <span class="appcard__go">
+                    Look at AssetScout
                     <svg aria-hidden="true"><use href="/assets/img/icons.svg#arrow"></use></svg>
                 </span>
             </a>
@@ -408,9 +408,9 @@
                 <div>
                     <h5>Apps</h5>
                     <ul>
+                        <li><a href="/apps/pettery/">Pettery</a></li>
                         <li><a href="/apps/tracktiv/">Tracktiv</a></li>
                         <li><a href="/apps/assetscout/">AssetScout</a></li>
-                        <li><a href="/apps/pettery/">Pettery</a></li>
                     </ul>
                 </div>
 
