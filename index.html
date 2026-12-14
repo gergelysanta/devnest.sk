@@ -29,8 +29,8 @@
      system font first and switches a moment later. -->
 <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/css/site.css">
-<link rel="stylesheet" href="/assets/css/themes.css">
+<link rel="stylesheet" href="/assets/css/site.css?v=328cd09f">
+<link rel="stylesheet" href="/assets/css/themes.css?v=0910b94d">
 
 <!-- The stored appearance is applied before the first paint, so a visitor who
      chose dark never sees a white flash on the way in. -->
@@ -85,6 +85,17 @@
                             <span class="menu__sub">Finds the file when you know the date, not the folder.</span>
                         </span>
                     </a>
+                    <a class="menu__row" href="/apps/pettery/">
+                        <picture class="appicon menu__icon">
+                            <source data-dark-source media="(prefers-color-scheme: dark)"
+                                    srcset="/assets/img/apps/pettery/icon-256-dark.png">
+                            <img src="/assets/img/apps/pettery/icon-256.png" alt="" width="30" height="30" loading="lazy">
+                        </picture>
+                        <span class="menu__text">
+                            <span class="menu__name">Pettery<em class="dot dot--building"></em></span>
+                            <span class="menu__sub">Your pets' papers and health, in one place.</span>
+                        </span>
+                    </a>
                 </div>
             </div>
             <a href="/company/">Company</a>
@@ -129,6 +140,17 @@
                 <span class="menu__text">
                     <span class="menu__name">AssetScout<em class="dot dot--shipping"></em></span>
                     <span class="menu__sub">Finds the file when you know the date, not the folder.</span>
+                </span>
+            </a>
+            <a class="menu__row" href="/apps/pettery/">
+                <picture class="appicon menu__icon">
+                    <source data-dark-source media="(prefers-color-scheme: dark)"
+                            srcset="/assets/img/apps/pettery/icon-256-dark.png">
+                    <img src="/assets/img/apps/pettery/icon-256.png" alt="" width="30" height="30" loading="lazy">
+                </picture>
+                <span class="menu__text">
+                    <span class="menu__name">Pettery<em class="dot dot--building"></em></span>
+                    <span class="menu__sub">Your pets' papers and health, in one place.</span>
                 </span>
             </a>
             <p class="sheet__head">DevNest</p>
@@ -289,6 +311,29 @@
                     <svg aria-hidden="true"><use href="/assets/img/icons.svg#arrow"></use></svg>
                 </span>
             </a>
+
+            <a class="appcard reveal" href="/apps/pettery/" data-app="pettery" style="--delay: 160ms">
+                <div class="appcard__top">
+                    <picture class="appicon appcard__icon">
+                        <source data-dark-source media="(prefers-color-scheme: dark)"
+                                srcset="/assets/img/apps/pettery/icon-256-dark.png">
+                        <img src="/assets/img/apps/pettery/icon-256.png" alt="" width="46" height="46">
+                    </picture>
+                    <div>
+                        <div class="appcard__name">Pettery</div>
+                        <div class="appcard__state"><em class="dot dot--building"></em>Coming soon</div>
+                    </div>
+                </div>
+                <p class="appcard__body">
+                    A card for every pet: its chip and passport, its vaccinations, treatments and
+                    medications, and the people around it. Shared with your family through iCloud, on
+                    iPhone, iPad and Mac.
+                </p>
+                <span class="appcard__go">
+                    Look at Pettery
+                    <svg aria-hidden="true"><use href="/assets/img/icons.svg#arrow"></use></svg>
+                </span>
+            </a>
             <!-- /chrome:app-cards -->
         </div>
     </div>
@@ -365,6 +410,7 @@
                     <ul>
                         <li><a href="/apps/tracktiv/">Tracktiv</a></li>
                         <li><a href="/apps/assetscout/">AssetScout</a></li>
+                        <li><a href="/apps/pettery/">Pettery</a></li>
                     </ul>
                 </div>
 
@@ -386,7 +432,7 @@
     </div>
 </footer>
 
-<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/site.js?v=91857e66" defer></script>
 </body>
 <!-- /chrome:bottom -->
 </html>

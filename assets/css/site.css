@@ -884,6 +884,223 @@ html:not(.js) .sheet[hidden] { display: none; }
     text-align: center;
 }
 
+/* A phone or tablet in its device frame. The frame is part of the image: it
+   is the Simulator's own device chrome, drawn around the capture. So the page
+   only sizes it, like any other screenshot. --w is half the pixel width, and
+   that is the device's real size in points: 1 point = 1 CSS pixel. */
+.device {
+    position: relative;
+    width: 100%;
+    max-width: var(--w, 100%);
+    margin-inline: auto;
+}
+.device img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 30px 40px rgba(9, 16, 26, .22));
+}
+.device picture { display: block; }
+
+/* A cut-out that fades into the page, instead of ending at a hard edge. The
+   image file stays a plain rectangle; the fade is only a mask. */
+.fade-bottom { mask-image: linear-gradient(to bottom, #000 62%, transparent 97%); }
+
+/* A Mac window captured without its shadow gets one from the page. */
+.shot--lift img { filter: drop-shadow(0 24px 40px rgba(9, 16, 26, .25)); }
+
+/* A feature told in two parts: the text on top, in two columns on a wide
+   screen, and the figure under it at the full width of the page. The
+   figure needs that width, because the screenshots are shown at the real
+   size of the device: an iPad in landscape is 1302 px wide with its frame. */
+.showcase {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3.2rem);
+}
+.showcase + .showcase { margin-top: clamp(4.5rem, 9vw, 7.5rem); }
+.showcase__text {
+    display: grid;
+    gap: 1rem 4rem;
+    align-items: start;
+}
+@media (min-width: 900px) {
+    .showcase__text { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+}
+.showcase__text > :first-child > * + * { margin-top: 1rem; }
+
+/* A feature told beside its figure: the text in a narrow column, the figure
+   in the rest of the row. The text column is 26rem, about 55 characters a
+   line. That leaves about 880 px for the figure at the widest page, enough
+   for a Mac window without its sidebar at real size. --flip puts the figure
+   on the left, so that the sides can take turns down the page. */
+.showcase--side .showcase__text { display: block; }
+.showcase--side .showcase__text > * + * { margin-top: 1rem; }
+@media (min-width: 1000px) {
+    .showcase--side {
+        grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+        align-items: center;
+        gap: clamp(3rem, 5vw, 5rem);
+    }
+    .showcase--flip { grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); }
+    .showcase--flip > .devices,
+    .showcase--flip > .petpair { order: -1; }
+}
+
+/* --------------------------------------------------------------------------
+   8b. Device switcher
+
+   One figure, shown on several devices. Each device is a panel with
+   data-device and data-label. site.js builds the row of tabs from the panels,
+   so the page only writes the panels. Without JavaScript the first panel is
+   shown and the others stay hidden.
+
+   Only the chosen panel takes space, so the tabs always sit right above
+   the picture. Sharing one cell would make every figure as tall as its
+   tallest panel: a Mac sheet 288 px tall would float in the middle of an
+   iPhone's 940 px, far from its tabs. site.js switches every figure with
+   the same tabs at once, so figures above the visitor change height too;
+   site.js scrolls by the same amount, and the clicked tab stays in place.
+   -------------------------------------------------------------------------- */
+
+.devices {
+    display: grid;
+    justify-items: center;
+    gap: 1.2rem;
+    /* A <figure> has a 40 px margin on each side by default. On a phone that
+       took 80 px from every picture. */
+    margin: 0;
+}
+.devices__tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .2rem;
+    padding: .25rem;
+    border-radius: 999px;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+}
+.devices__tab {
+    font: inherit;
+    font-size: .8rem;
+    font-weight: 500;
+    line-height: 1;
+    padding: .5rem .9rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background-color .2s, color .2s;
+}
+.devices__tab:hover { color: var(--ink); }
+.devices__tab[aria-selected="true"] {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
+}
+.devices__tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Four tabs fit in one row on a 360 px phone only with a smaller padding. */
+@media (max-width: 480px) {
+    .devices__tabs { flex-wrap: nowrap; }
+    .devices__tab { padding: .45rem .6rem; font-size: .74rem; white-space: nowrap; }
+}
+.devices__stage {
+    display: grid;
+    width: 100%;
+}
+.devices__stage > [data-device] { min-width: 0; }
+.devices__stage > [data-device] ~ [data-device] { display: none; }
+.js .devices__stage > [data-device] ~ [data-device] { display: block; }
+.js .devices__stage > [data-device][aria-hidden="true"] { display: none; }
+.js .devices__stage > [data-device][aria-hidden="false"] { animation: device-in .45s var(--ease) both; }
+@keyframes device-in {
+    from { opacity: 0; transform: translateY(14px) scale(.985); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* A fixed stage: every panel of the switcher occupies the same box, so
+   switching devices swaps the picture and nothing else. The text beside the
+   figure and every section below it keep their place. --stage-h is the height
+   of the stage, in the same points as the pictures. A panel taller than the
+   stage is cropped by the page with `.crop` and a gradient; a shorter one is
+   centred in it. */
+.devices--fixed .devices__stage {
+    height: calc(var(--stage-h, 700) * var(--to-scale) * 1px);
+    align-items: center;
+}
+
+/* --------------------------------------------------------------------------
+   8c. To scale, crops and lifted details
+
+   A figure marked .to-scale shows every screenshot at one shared scale: one
+   point of the app is --to-scale CSS pixels, for a Mac window, an iPhone and
+   an iPad alike. So a button is the same size in every picture of the page,
+   and a crop of a window is exactly as large as the same part of the whole
+   window. The scale is 1 when the widest figure fits: an iPad in landscape
+   with its frame, 1302 pt (measured from the Simulator's frame). On a
+   narrower page every figure shrinks by the same factor. Below 700 px the
+   reference is an iPhone in its frame, 468 pt, so a phone fills the screen;
+   a wider figure is then capped at the width of the page.
+
+   tan(atan2(a, b)) is a / b as a plain number. Dividing one length by another
+   directly does not work in every browser yet.
+
+   A crop is done by the page, never in the file: the image stays a whole
+   window or a whole screen. .crop shows one rectangle of it. All numbers are
+   points of the image, without a unit:
+     --iw          the width of the whole image (half its pixel width)
+     --cx --cy     the top left corner of the rectangle
+     --cw --ch     the size of the rectangle
+     --cr          a corner radius, for a crop that is exactly a sheet
+     --fl --fr --ft --fb   a fade at the left, right, top or bottom edge,
+                   for an edge that cuts through the window (needs .crop--fade)
+   The wrapper's --w is then the width of the rectangle, in px.
+   -------------------------------------------------------------------------- */
+
+:root { --to-scale: min(1, tan(atan2(min(100vw, var(--maxw-wide)) - 2 * var(--gutter), 1302px))); }
+@media (max-width: 699px) {
+    :root { --to-scale: min(1, tan(atan2(100vw - 2 * var(--gutter), 468px))); }
+}
+
+/* The scaled size is a max-width, not a width. A fixed width would keep the
+   grid column around the picture from getting narrower, and on a phone the
+   page would become wider than the screen. */
+.to-scale .shot,
+.to-scale .device {
+    width: 100%;
+    max-width: calc(var(--w) * var(--to-scale));
+    margin-inline: auto;
+}
+.to-scale .shot--free img { max-width: none; }
+
+.crop {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: var(--cw) / var(--ch);
+    border-radius: calc(var(--cr, 0) / var(--cw) * 100%) / calc(var(--cr, 0) / var(--ch) * 100%);
+}
+.crop > picture {
+    position: absolute;
+    left: calc(var(--cx) / var(--cw) * -100%);
+    top: calc(var(--cy) / var(--ch) * -100%);
+    width: calc(var(--iw) / var(--cw) * 100%);
+}
+.shot .crop img { width: 100%; max-width: none; filter: none; }
+.crop--fade {
+    mask-image:
+        linear-gradient(to right,
+            transparent, #000 calc(var(--fl, 0) / var(--cw) * 100%),
+            #000 calc(100% - var(--fr, 0) / var(--cw) * 100%), transparent),
+        linear-gradient(to bottom,
+            transparent, #000 calc(var(--ft, 0) / var(--ch) * 100%),
+            #000 calc(100% - var(--fb, 0) / var(--ch) * 100%), transparent);
+    mask-composite: intersect;
+}
+/* The crop clips, so a shadow on the image inside would be cut off with it.
+   The wrapper draws it instead, around whatever the crop and its fade leave. */
+.shot--lift:has(> .crop) { filter: drop-shadow(0 24px 40px rgba(9, 16, 26, .25)); }
+
 /* --------------------------------------------------------------------------
    9. Cards, features, facts
    -------------------------------------------------------------------------- */
@@ -1021,7 +1238,6 @@ a.card h4 { transition: color .2s var(--ease); }
     display: grid;
     gap: 1.1rem;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-    align-items: start;
 }
 .plan {
     padding: clamp(1.4rem, 3vw, 2rem);
@@ -1486,6 +1702,26 @@ html:not(.js) .wipe   { clip-path: none; }
     transition-duration: 1s;
 }
 
+/* A figure beside its text comes in from its own side: from the right when it
+   stands right of the text, from the left in a flipped showcase. This only
+   happens from 1000 px, where the two stand side by side; on a phone the
+   figure is under its text and comes up like the rest. 32 px is less than
+   the page's gutter there (40 px at 1000 px), so the page never gets wider
+   during the move. */
+@media (min-width: 1000px) {
+    .js .showcase--side > .reveal--slide:not(.is-in) { transform: translateX(32px); }
+    .js .showcase--flip > .reveal--slide:not(.is-in) { transform: translateX(-32px); }
+    .reveal--slide { transition-duration: 1s; }
+}
+
+/* A screenshot that leans back at first and stands up as the page scrolls,
+   for the hero. site.js writes --tilt: 1 while the figure is low in the
+   window, 0 once its top is in the upper fifth. */
+.tilt {
+    transform: perspective(1800px) rotateX(calc(var(--tilt, 0) * 9deg));
+    transform-origin: 50% 100%;
+}
+
 /* A list whose children arrive one after another. site.js numbers them in
    --i so the markup does not have to. */
 .stagger > * {
@@ -1521,7 +1757,7 @@ html:not(.js) .stagger > * { opacity: 1; transform: none; }
     .reveal { opacity: 1; transform: none; transition: none; }
     .stagger > * { opacity: 1; transform: none; transition: none; }
     .underline { background-size: 100% 2px; transition: none; }
-    .parallax, .settle { transform: none !important; }
+    .parallax, .settle, .tilt { transform: none !important; }
     *, *::before, *::after {
         animation-duration: .001ms !important;
         animation-iteration-count: 1 !important;

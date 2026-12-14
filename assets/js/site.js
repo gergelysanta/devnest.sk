@@ -531,6 +531,20 @@
     }
 
     /* ----------------------------------------------------------------------
+       A hero figure that stands up as the page scrolls
+
+       --tilt is 1 while the top of the .tilt element is low in the window
+       and 0 once it is in the upper fifth. The CSS turns it into an angle.
+       ---------------------------------------------------------------------- */
+
+    function setupTilt() {
+        driftEach(".tilt", function (el, box, height) {
+            var t = (box.top - height * 0.2) / (height * 0.55);
+            el.style.setProperty("--tilt", Math.min(1, Math.max(0, t)).toFixed(3));
+        });
+    }
+
+    /* ----------------------------------------------------------------------
        Where the folders land in a drop scene
 
        The scene drops folders on a window by hand, and a hand does not put
@@ -585,6 +599,107 @@
     }
 
     /* ----------------------------------------------------------------------
+       Device switcher
+
+       Each [data-devices] figure holds one panel per device, with
+       data-device (an id such as "iphone") and data-label (the tab text).
+       The tabs are built here, so the page writes them once per panel and
+       never by hand.
+
+       A choice applies to every switcher on the page that has that device,
+       so a visitor who picks iPhone sees the iPhone everywhere. A switcher
+       without that device keeps what it shows.
+       ---------------------------------------------------------------------- */
+
+    function setupDevices() {
+        var figures = document.querySelectorAll("[data-devices]");
+        if (!figures.length) return;
+
+        var switchers = [];
+
+        function select(switcher, id, focus) {
+            if (!switcher.panels[id]) return;
+            Object.keys(switcher.panels).forEach(function (key) {
+                var on = key === id;
+                switcher.panels[key].setAttribute("aria-hidden", on ? "false" : "true");
+                switcher.tabs[key].setAttribute("aria-selected", on ? "true" : "false");
+                switcher.tabs[key].tabIndex = on ? 0 : -1;
+            });
+            if (focus) switcher.tabs[id].focus();
+        }
+
+        // A choice is kept across the page, but only between figures with the
+        // same tabs: choosing iPhone under a feature switches every feature
+        // to the iPhone, and leaves the hero's four devices as they are.
+        //
+        // The other figures may be above the visitor, and a panel of another
+        // height would push the page. So the page is scrolled by the same
+        // amount, and the tab that was clicked stays where it was. The
+        // browser's own scroll anchoring is off meanwhile: Chrome corrected
+        // the scroll a frame later as well, and the tab moved by 457 px.
+        function selectEverywhere(switcher, id) {
+            var root = document.documentElement;
+            var anchor = switcher.tabs[id];
+            var before = anchor.getBoundingClientRect().top;
+            root.style.overflowAnchor = "none";
+            switchers.forEach(function (s) {
+                if (s.key === switcher.key) select(s, id, false);
+            });
+            var moved = anchor.getBoundingClientRect().top - before;
+            // "instant": the page scrolls smoothly, and an animated correction
+            // would show the jump it is meant to hide.
+            if (moved) window.scrollBy({ top: moved, behavior: "instant" });
+            requestAnimationFrame(function () {
+                requestAnimationFrame(function () { root.style.overflowAnchor = ""; });
+            });
+        }
+
+        each(figures, function (figure) {
+            var stage = figure.querySelector(".devices__stage");
+            var panels = stage ? stage.querySelectorAll(":scope > [data-device]") : [];
+            if (panels.length < 2) return;
+
+            var bar = document.createElement("div");
+            bar.className = "devices__tabs";
+            bar.setAttribute("role", "tablist");
+            bar.setAttribute("aria-label", "Device");
+
+            var switcher = { panels: {}, tabs: {}, order: [] };
+            each(panels, function (panel) {
+                var id = panel.getAttribute("data-device");
+                var tab = document.createElement("button");
+                tab.type = "button";
+                tab.className = "devices__tab";
+                tab.setAttribute("role", "tab");
+                tab.setAttribute("data-for", id);
+                tab.textContent = panel.getAttribute("data-label") || id;
+                tab.addEventListener("click", function () { selectEverywhere(switcher, id); });
+                bar.appendChild(tab);
+                panel.setAttribute("role", "tabpanel");
+                switcher.panels[id] = panel;
+                switcher.tabs[id] = tab;
+                switcher.order.push(id);
+            });
+
+            // Arrow keys move along the tabs, as in any tab list.
+            bar.addEventListener("keydown", function (e) {
+                var step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+                if (!step) return;
+                e.preventDefault();
+                var now = switcher.order.indexOf(e.target.getAttribute("data-for"));
+                var next = switcher.order[(now + step + switcher.order.length) % switcher.order.length];
+                selectEverywhere(switcher, next);
+                select(switcher, next, true);
+            });
+
+            switcher.key = switcher.order.join(" ");
+            figure.insertBefore(bar, figure.firstChild);
+            switchers.push(switcher);
+            select(switcher, switcher.order[0], false);
+        });
+    }
+
+    /* ----------------------------------------------------------------------
        Footer year
        ---------------------------------------------------------------------- */
 
@@ -608,8 +723,10 @@
         setupStage();
         setupParallax();
         setupSettle();
+        setupTilt();
         setupDropscene();
         setupStoreLinks();
+        setupDevices();
         setupYear();
     }
 

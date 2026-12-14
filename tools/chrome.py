@@ -40,6 +40,7 @@ system is dark (see build_dark_system). sitemap.xml is written whole.
 To add a page, add it to PAGES. To add a page to a manual, add it to MANUALS.
 """
 
+import hashlib
 import re
 import sys
 import textwrap
@@ -92,6 +93,21 @@ APPS = [
         # No country code, so the link opens the visitor's own storefront.
         # On a Mac, site.js turns it into macappstore:// (setupStoreLinks).
         "store": "https://apps.apple.com/app/assetscout/id6809212223",
+    },
+    {
+        "id": "pettery",
+        "name": "Pettery",
+        "url": "/apps/pettery/",
+        "icon": "/assets/img/apps/pettery/icon-256.png",
+        "icon_dark": "/assets/img/apps/pettery/icon-256-dark.png",
+        # Not in the App Store yet, so there is no `store` link and no badge.
+        # Add `store` here when the listing exists.
+        "state": "building",
+        "state_label": "Coming soon",
+        "summary": "Your pets' papers and health, in one place.",
+        "card": "A card for every pet: its chip and passport, its vaccinations, treatments "
+                "and medications, and the people around it. Shared with your family "
+                "through iCloud, on iPhone, iPad and Mac.",
     },
 ]
 
@@ -231,6 +247,15 @@ PAGES = {
                        "recording and document it finds in the order they were made, "
                        "grouped by month. Sandboxed, for macOS 14.4 and newer.",
     },
+    "apps/pettery/index.html": {
+        "url": "/apps/pettery/",
+        "app": "pettery",
+        "title": "Pettery — everything about your pets, in one place · DevNest",
+        "description": "Pettery keeps a card for every pet: chip and passport numbers, "
+                       "vaccinations, treatments, medications and notes, and the owners, "
+                       "breeders and vets around it. Shared through iCloud, on iPhone, "
+                       "iPad and Mac.",
+    },
     "company/index.html": {
         "url": "/company/",
         "layout": "prose",
@@ -364,8 +389,8 @@ HEAD = """<meta charset="utf-8">
      system font first and switches a moment later. -->
 <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/css/site.css">
-<link rel="stylesheet" href="/assets/css/themes.css">
+<link rel="stylesheet" href="/assets/css/site.css?v={v_site_css}">
+<link rel="stylesheet" href="/assets/css/themes.css?v={v_themes_css}">
 
 <!-- The stored appearance is applied before the first paint, so a visitor who
      chose dark never sees a white flash on the way in. -->
@@ -390,6 +415,8 @@ def build_head(meta):
         url=meta["url"],
         site=SITE,
         robots='\n<meta name="robots" content="noindex">' if meta.get("noindex") else "",
+        v_site_css=VERSIONS["assets/css/site.css"],
+        v_themes_css=VERSIONS["assets/css/themes.css"],
     )
 
 
@@ -695,7 +722,8 @@ def build_bottom(meta, args):
     return "\n\n".join([
         closing(meta),
         build_footer(meta),
-        '<script src="/assets/js/site.js" defer></script>\n</body>',
+        '<script src="/assets/js/site.js?v=%s" defer></script>\n</body>'
+        % VERSIONS["assets/js/site.js"],
     ])
 
 
@@ -880,16 +908,36 @@ def build_sitemap():
 
 # --------------------------------------------------------------------------
 
+# Each page links the stylesheets and the script with ?v= and a short hash of
+# the file's content. When a file changes, its address changes too, so a
+# browser cannot keep using an old copy from its cache. Without it, Safari
+# kept an old site.css after an edit (seen on 2026-11-30): python's
+# http.server sends no Cache-Control, so Safari guesses how long a file stays
+# fresh. Filled in by main(), before the pages are built.
+VERSIONS = {}
+
+
+def version(text):
+    """The first 8 hex digits of the SHA-1 of the text. 8 digits are a
+    deliberate choice: short in the page, and two versions of one file will
+    not share them in practice."""
+    return hashlib.sha1(text.encode()).hexdigest()[:8]
+
+
 def main():
     check = "--check" in sys.argv
     outputs = {}
+    # The stylesheets first: their hash must be taken from the text as it is
+    # written, with the dark-system regions already filled in.
+    for path in STYLESHEETS:
+        outputs[path] = rewrite_css((ROOT / path).read_text(), path)
+        VERSIONS[path] = version(outputs[path])
+    VERSIONS["assets/js/site.js"] = version((ROOT / "assets/js/site.js").read_text())
     for path, meta in all_pages().items():
         file = ROOT / path
         if not file.exists():
             raise SystemExit("missing page: %s" % path)
         outputs[path] = rewrite_page(file.read_text(), meta)
-    for path in STYLESHEETS:
-        outputs[path] = rewrite_css((ROOT / path).read_text(), path)
     outputs["sitemap.xml"] = build_sitemap()
 
     stale = []

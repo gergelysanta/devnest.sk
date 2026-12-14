@@ -102,6 +102,40 @@
 }
 /* /chrome:dark-system */
 
+/* Pettery — the sky-blue circle of the icon, and the orange of its cat -----
+
+   The circle behind the cat and the dog is a light sky blue, #9cc6d3. It is
+   far too light for text on white, so the light accent is the same hue
+   darkened to about 5:1 against white. The cat's orange, #e8913a, becomes
+   --accent-2. The orange is not the accent, because AssetScout's amber is
+   already close to it. */
+
+[data-app="pettery"] {
+    --accent:      #2d7489;
+    --accent-2:    #e8913a;
+    --accent-ink:  #ffffff;
+    --accent-soft: rgba(45, 116, 137, .10);
+    --accent-line: rgba(45, 116, 137, .34);
+}
+:root[data-appearance="dark"] [data-app="pettery"] {
+    --accent:      #82c6d8;
+    --accent-2:    #f2a65a;
+    --accent-ink:  #06191f;
+    --accent-soft: rgba(130, 198, 216, .15);
+    --accent-line: rgba(130, 198, 216, .40);
+}
+/* chrome:dark-system */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-appearance="light"]) [data-app="pettery"] {
+        --accent:      #82c6d8;
+        --accent-2:    #f2a65a;
+        --accent-ink:  #06191f;
+        --accent-soft: rgba(130, 198, 216, .15);
+        --accent-line: rgba(130, 198, 216, .40);
+    }
+}
+/* /chrome:dark-system */
+
 /* ==========================================================================
    2. Scenes
    ========================================================================== */
@@ -813,4 +847,106 @@ html:not(.js) .ring__value { stroke-dashoffset: calc(var(--circ, 314) * (1 - var
     0%, 48%   { opacity: 0; transform: translate(-50%, -50%) scale(.25); }
     51%       { opacity: .85; transform: translate(-50%, -50%) scale(.45); }
     72%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(2.1); }
+}
+
+/* --------------------------------------------------------------------------
+   2.6 Pettery scenes
+
+   The hero is a composed scene, not a switcher: one Mac window with a phone
+   leaning over its right edge. Because nothing switches, the page never
+   jumps; the phone floats a little, so the scene keeps breathing while you
+   read. The same two-pictures-at-once idea returns lower down as .petpair.
+   -------------------------------------------------------------------------- */
+
+/* The pieces are sized in % of the scene, so the composition holds at every
+   width. At the full 1080px the Mac window is 961px and the phone 329px. */
+.petscene {
+    position: relative;
+    max-width: 1080px;
+    margin-inline: auto;
+}
+
+/* A soft accent glow under the whole scene, the way a window lights a desk. */
+.petscene__glow {
+    position: absolute;
+    inset: -14% -8% -20%;
+    background: radial-gradient(58% 55% at 50% 48%,
+        color-mix(in srgb, var(--accent) 13%, transparent), transparent 72%);
+    pointer-events: none;
+}
+
+.petscene__mac { position: relative; z-index: 1; width: 89%; }
+
+.petscene__phone {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: -2.5%;
+    width: 30.5%;
+    animation: petscene-float 9s ease-in-out infinite;
+}
+
+/* Its own keyframe, not the float of another scene: 9px up and back, 9s. */
+@keyframes petscene-float {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 -9px; }
+}
+
+/* On a phone the Mac window would be too small to read. The scene turns
+   itself around: the phone stands alone, the way the app does in a hand. */
+@media (max-width: 759px) {
+    .petscene__mac { display: none; }
+    .petscene__phone {
+        position: static;
+        width: min(64%, 300px);
+        margin-inline: auto;
+    }
+}
+
+/* Two pictures at once, where a switcher would force a choice: the Mac
+   window beside the phone. From 1000 px the row splits 57/43 by default;
+   a figure whose pictures have other widths sets --pair-cols to their
+   ratio, so both stay at the same scale. Below 1000 px the two stack. */
+.petpair {
+    position: relative;
+    display: grid;
+    gap: clamp(1.6rem, 4vw, 3rem);
+    justify-items: center;
+    align-items: center;
+}
+@media (min-width: 1000px) {
+    .petpair { grid-template-columns: var(--pair-cols, 57fr 43fr); }
+    /* --overlap pulls the phone a little under the Mac picture, so the two
+       read as one composition. The amount is per figure: the reminders sheet
+       is narrow and keeps a margin, the people card runs to the window edge. */
+    .petpair > .shot:last-child { margin-left: calc(var(--overlap, 0) * -1); }
+}
+
+/* The same soft glow as a fixed stage, so the pair sits in light too. The
+   shots are position: relative, so the glow stays behind them. */
+[data-app="pettery"] .petpair::before {
+    content: "";
+    position: absolute;
+    inset: 6% -5% -2%;
+    background: radial-gradient(52% 58% at 50% 55%,
+        color-mix(in srgb, var(--accent) 8%, transparent), transparent 72%);
+    pointer-events: none;
+}
+
+/* Below the hero's breakpoint the Mac window would be too small to read,
+   and the pair turns into the phone alone, the way the hero does. */
+@media (max-width: 759px) {
+    .petpair > .shot:first-child { display: none; }
+}
+
+/* A faint glow behind every fixed stage of the page, so the figures sit in
+   light instead of on the bare background. */
+[data-app="pettery"] .devices--fixed { position: relative; }
+[data-app="pettery"] .devices--fixed::before {
+    content: "";
+    position: absolute;
+    inset: 6% -5% -2%;
+    background: radial-gradient(52% 58% at 50% 55%,
+        color-mix(in srgb, var(--accent) 8%, transparent), transparent 72%);
+    pointer-events: none;
 }

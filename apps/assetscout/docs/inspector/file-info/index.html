@@ -29,8 +29,8 @@
      system font first and switches a moment later. -->
 <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/css/site.css">
-<link rel="stylesheet" href="/assets/css/themes.css">
+<link rel="stylesheet" href="/assets/css/site.css?v=328cd09f">
+<link rel="stylesheet" href="/assets/css/themes.css?v=0910b94d">
 
 <!-- The stored appearance is applied before the first paint, so a visitor who
      chose dark never sees a white flash on the way in. -->
@@ -87,6 +87,17 @@
                             <span class="menu__sub">Finds the file when you know the date, not the folder.</span>
                         </span>
                     </a>
+                    <a class="menu__row" href="/apps/pettery/">
+                        <picture class="appicon menu__icon">
+                            <source data-dark-source media="(prefers-color-scheme: dark)"
+                                    srcset="/assets/img/apps/pettery/icon-256-dark.png">
+                            <img src="/assets/img/apps/pettery/icon-256.png" alt="" width="30" height="30" loading="lazy">
+                        </picture>
+                        <span class="menu__text">
+                            <span class="menu__name">Pettery<em class="dot dot--building"></em></span>
+                            <span class="menu__sub">Your pets' papers and health, in one place.</span>
+                        </span>
+                    </a>
                 </div>
             </div>
             <a href="/company/">Company</a>
@@ -131,6 +142,17 @@
                 <span class="menu__text">
                     <span class="menu__name">AssetScout<em class="dot dot--shipping"></em></span>
                     <span class="menu__sub">Finds the file when you know the date, not the folder.</span>
+                </span>
+            </a>
+            <a class="menu__row" href="/apps/pettery/">
+                <picture class="appicon menu__icon">
+                    <source data-dark-source media="(prefers-color-scheme: dark)"
+                            srcset="/assets/img/apps/pettery/icon-256-dark.png">
+                    <img src="/assets/img/apps/pettery/icon-256.png" alt="" width="30" height="30" loading="lazy">
+                </picture>
+                <span class="menu__text">
+                    <span class="menu__name">Pettery<em class="dot dot--building"></em></span>
+                    <span class="menu__sub">Your pets' papers and health, in one place.</span>
                 </span>
             </a>
             <p class="sheet__head">DevNest</p>
@@ -311,6 +333,7 @@
                                 <li><a href="/apps/assetscout/docs/">Manual</a></li>
                             </ul>
                         </li>
+                        <li><a href="/apps/pettery/">Pettery</a></li>
                     </ul>
                 </div>
 
@@ -332,7 +355,7 @@
     </div>
 </footer>
 
-<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/site.js?v=91857e66" defer></script>
 </body>
 <!-- /chrome:bottom -->
 </html>

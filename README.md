@@ -62,6 +62,11 @@ python3 tools/chrome.py          # rewrite every file
 python3 tools/chrome.py --check  # exit 1 if a file is out of date
 ```
 
+Each page links `site.css`, `themes.css` and `site.js` with `?v=` and a short
+hash of the file. So after an edit to one of them, run `chrome.py` again: the
+new hash goes into every page, and no browser keeps the old file from its
+cache. `--check` fails until you do.
+
 | To change …                                             | edit …                                   |
 | ------------------------------------------------------- | ---------------------------------------- |
 | `<head>`, the header, the footer                        | `HEAD`, `NAV`, `FOOTER` in `chrome.py`   |
@@ -163,11 +168,35 @@ shadow. That is what `shot--free` is for:
 <div class="shot shot--free" style="--w: 1095px">
 ```
 
-Capture whole windows **with the shadow still round them**, the way
-`screencapture -w` leaves it. A piece cut out of a window has no shadow of its
-own, so give it one when you crop; `tools/` has no script for this, but the
-recipe is a blurred copy of the crop's own alpha, offset downwards — a wide soft
-layer and a tight dark one.
+Capture whole windows, either with their shadow (`screencapture -w`) or
+without it (`screencapture -o`). A window without its shadow gets one from the
+page when its wrapper has `shot--lift`.
+
+**A crop is done by the page, never in the file.** The image stays the whole
+window or the whole screen, and `.crop` shows one rectangle of it. The numbers
+are points of the image (half its pixels), without a unit. The wrapper's `--w`
+is the width of the rectangle:
+
+```html
+<div class="shot shot--free shot--lift" style="--w: 460px; --iw: 1200; --ih: 860;
+     --cx: 740; --cy: 138; --cw: 460; --ch: 722; --fl: 22; --ft: 20">
+    <div class="crop crop--fade">
+        <picture>…</picture>
+    </div>
+</div>
+```
+
+`--iw --ih` are the size of the whole image, `--cx --cy` the top left corner of
+the rectangle, `--cw --ch` its size. `--cr` rounds its corners, for a crop that
+is exactly a sheet. `--fl --fr --ft --fb` fade the left, right, top or bottom
+edge, where the rectangle cuts through the window; they need `.crop--fade`.
+
+**Pictures of one page are shown to scale.** In a figure with `.to-scale`, one
+point of the app is the same number of pixels for a Mac window, an iPhone and
+an iPad. So a button has the same size in every picture, and a crop is exactly
+as large as the same part of the whole window. The factor is 1 on a wide page
+and shrinks with the page. Below 700 px a picture wider than the page stops at
+the page's width.
 
 `shot--window`, `shot--detail` and the `.mat` behind them are the older way, for
 captures taken without a shadow. Tracktiv still uses them, which is also why the
@@ -189,8 +218,9 @@ The media query knows about the system setting and nothing about the button in
 the header, so `site.js` rewrites it — `all` or `not all` — when the visitor
 overrules the system. `data-dark-source` is how it finds them.
 
-A crop must be **the same rectangle in both captures**, or the figure jumps when
-the appearance changes. Cut them in one pass, from one script.
+The light and the dark capture must be **the same size, with the window at the
+same place**. The page uses one crop for both, so a capture that is off by a few
+points makes the figure jump when the appearance changes.
 
 To photograph a section of the site itself, without a browser window in the way:
 
@@ -219,7 +249,9 @@ swiftc -O tools/og.swift -o /tmp/og && /tmp/og assets/img/brand/og.png
   item at a time (`.stagger`), a screenshot comes up from further away
   (`.reveal--rise`) and drifts a little as it goes by (`.settle`), an underline
   draws itself (`.underline`), the day strip wipes in, the ring fills and the
-  numbers count. All of it stops under `prefers-reduced-motion`.
+  numbers count. A figure beside its text slides in from its own side
+  (`.reveal--slide`), a hero picture starts tilted back and stands up as it
+  comes up the window (`.tilt`). All of it stops under `prefers-reduced-motion`.
 
 ## Before it goes live
 

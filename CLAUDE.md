@@ -23,6 +23,11 @@ colour and per-app scenes belong in `themes.css`.
 Screenshots are Retina captures. Always set `--w` on the wrapper to **half** the
 image's pixel width, and give `<img>` its real `width`/`height`.
 
+Never save a cropped screenshot. The file is the whole window or screen; the
+page crops it with `.crop` (README, "Screenshots"). For a crop, `--w` is the
+width of the rectangle in points. Figures of one page use `.to-scale`, so that
+every picture has the same scale.
+
 Dark values are written once, under `:root[data-appearance="dark"]`. The
 `prefers-color-scheme` copy after it is generated into a
 `/* chrome:dark-system */` region; a new dark rule that sets tokens needs such a
