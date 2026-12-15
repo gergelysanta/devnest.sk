@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<!-- chrome:top -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Reminders — Pettery manual · DevNest</title>
+<meta name="description" content="What Pettery reminds you of, how to choose the day and the time, and what to check if a reminder does not come.">
+<link rel="canonical" href="https://devnest.sk/apps/pettery/docs/card/reminders/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DevNest">
+<meta property="og:title" content="Reminders — Pettery manual · DevNest">
+<meta property="og:description" content="What Pettery reminds you of, how to choose the day and the time, and what to check if a reminder does not come.">
+<meta property="og:url" content="https://devnest.sk/apps/pettery/docs/card/reminders/">
+<meta property="og:image" content="https://devnest.sk/assets/img/brand/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://devnest.sk/assets/img/brand/og.png">
+
+<link rel="icon" href="/assets/img/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/brand/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/brand/icon-180.png">
+
+<!-- Every page sets its text in this file, so it is fetched together with the
+     stylesheet instead of after it. Then the text rarely shows up in the
+     system font first and switches a moment later. -->
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="/assets/css/site.css?v=328cd09f">
+<link rel="stylesheet" href="/assets/css/themes.css?v=0910b94d">
+
+<!-- The stored appearance is applied before the first paint, so a visitor who
+     chose dark never sees a white flash on the way in. -->
+<script>
+(function () {
+    try {
+        var stored = localStorage.getItem("appearance");
+        if (stored === "light" || stored === "dark") {
+            document.documentElement.setAttribute("data-appearance", stored);
+        }
+    } catch (e) { /* private browsing: fall back to the system setting */ }
+    document.documentElement.classList.add("js");
+})();
+</script>
+</head>
+
+<body data-app="pettery">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" data-nav>
+    <div class="wrap wrap--wide nav__inner">
+
+        <a class="brand" href="/">
+            <picture class="brand__logo">
+                <source data-dark-source media="(prefers-color-scheme: dark)"
+                        srcset="/assets/img/brand/DevNestLogoDark.svg">
+                <img src="/assets/img/brand/DevNestLogo.svg" alt="DevNest" width="115" height="46">
+            </picture>
+            <span class="brand__sep" aria-hidden="true">/</span>
+            <span class="brand__product">Pettery</span>
+        </a>
+
+        <nav class="nav__links" aria-label="Main">
+            <div class="menu" data-menu>
+                <button class="menu__btn is-current" type="button" aria-expanded="false" aria-controls="apps-menu">
+                    Apps<span class="chev" aria-hidden="true"></span>
+                </button>
+                <div class="menu__panel" id="apps-menu" hidden>
+                    <a class="menu__row is-current" href="/apps/pettery/">
+                        <picture class="appicon menu__icon">
+                            <source data-dark-source media="(prefers-color-scheme: dark)"
+                                    srcset="/assets/img/apps/pettery/icon-256-dark.png">
+                            <img src="/assets/img/apps/pettery/icon-256.png" alt="" width="30" height="30" loading="lazy">
+                        </picture>
+                        <span class="menu__text">
+                            <span class="menu__name">Pettery<em class="dot dot--building"></em></span>
+                            <span class="menu__sub">Your pets' papers and health, in one place.</span>
+                        </span>
+                    </a>
+                    <a class="menu__row" href="/apps/tracktiv/">
+                        <img class="appicon menu__icon" src="/assets/img/apps/tracktiv/icon-256.png" alt="" width="30" height="30" loading="lazy">
+                        <span class="menu__text">
+                            <span class="menu__name">Tracktiv<em class="dot dot--building"></em></span>
+                            <span class="menu__sub">Writes your working day down for you. Coming soon.</span>
+                        </span>
+                    </a>
+                    <a class="menu__row" href="/apps/assetscout/">
+                        <picture class="appicon menu__icon">
+                            <source data-dark-source media="(prefers-color-scheme: dark)"
+                                    srcset="/assets/img/apps/assetscout/icon-dark.svg">
+                            <img src="/assets/img/apps/assetscout/icon.svg" alt="" width="30" height="30" loading="lazy">
+                        </picture>
+                        <span class="menu__text">
+                            <span class="menu__name">AssetScout<em class="dot dot--shipping"></em></span>
+                            <span class="menu__sub">Finds the file when you know the date, not the folder.</span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+            <a href="/company/">Company</a>
+            <a href="/support/">Support</a>
+        </nav>
+
+        <button class="iconbtn appearance" type="button" data-appearance-toggle aria-label="Switch appearance">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4.2"></circle>
+                <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2z"></path>
+            </svg>
+            <svg class="icon-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3.2" y="4.5" width="17.6" height="12" rx="2"></rect>
+                <path d="M8.4 20h7.2M12 16.5v3.5"></path>
+            </svg>
+        </button>
+
+        <button class="iconbtn burger" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-sheet" aria-label="Menu">
+            <span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </button>
+    </div>
+
+    <div class="sheet" id="nav-sheet" data-nav-sheet hidden>
+        <div class="wrap sheet__inner">
+            <p class="sheet__head">Apps</p>
+            <a class="menu__row is-current" href="/apps/pettery/">
+                <picture class="appicon menu__icon">
+                    <source data-dark-source media="(prefers-color-scheme: dark)"
+                            srcset="/assets/img/apps/pettery/icon-256-dark.png">
+                    <img src="/assets/img/apps/pettery/icon-256.png" alt="" width="30" height="30" loading="lazy">
+                </picture>
+                <span class="menu__text">
+                    <span class="menu__name">Pettery<em class="dot dot--building"></em></span>
+                    <span class="menu__sub">Your pets' papers and health, in one place.</span>
+                </span>
+            </a>
+            <a class="menu__row" href="/apps/tracktiv/">
+                <img class="appicon menu__icon" src="/assets/img/apps/tracktiv/icon-256.png" alt="" width="30" height="30" loading="lazy">
+                <span class="menu__text">
+                    <span class="menu__name">Tracktiv<em class="dot dot--building"></em></span>
+                    <span class="menu__sub">Writes your working day down for you. Coming soon.</span>
+                </span>
+            </a>
+            <a class="menu__row" href="/apps/assetscout/">
+                <picture class="appicon menu__icon">
+                    <source data-dark-source media="(prefers-color-scheme: dark)"
+                            srcset="/assets/img/apps/assetscout/icon-dark.svg">
+                    <img src="/assets/img/apps/assetscout/icon.svg" alt="" width="30" height="30" loading="lazy">
+                </picture>
+                <span class="menu__text">
+                    <span class="menu__name">AssetScout<em class="dot dot--shipping"></em></span>
+                    <span class="menu__sub">Finds the file when you know the date, not the folder.</span>
+                </span>
+            </a>
+            <p class="sheet__head">DevNest</p>
+            <a class="sheet__link" href="/company/">Company</a>
+            <a class="sheet__link" href="/support/">Support</a>
+            <a class="sheet__link" href="/privacy/">Privacy policy</a>
+        </div>
+    </div>
+</header>
+
+<main id="main">
+<div class="wrap wrap--wide docs">
+
+<nav class="docside" data-docside aria-label="Manual">
+    <button class="docside__btn" type="button" aria-expanded="false" aria-controls="docside-list">
+        Manual<span class="chev" aria-hidden="true"></span>
+    </button>
+    <div class="docside__list" id="docside-list">
+        <div class="docside__items">
+            <a href="/apps/pettery/docs/">Welcome to Pettery</a>
+            <a href="/apps/pettery/docs/first-pet/">Your first pet</a>
+            <a href="/apps/pettery/docs/data/">Where your data lives</a>
+        </div>
+        <p class="docside__group">The card</p>
+        <div class="docside__items">
+            <a href="/apps/pettery/docs/card/information/">What is on the card</a>
+            <a href="/apps/pettery/docs/card/portrait/">Portraits and photos</a>
+            <a href="/apps/pettery/docs/card/records/">Vaccinations, medications, treatments and notes</a>
+            <a href="/apps/pettery/docs/card/reminders/" aria-current="page">Reminders</a>
+        </div>
+        <p class="docside__group">People</p>
+        <div class="docside__items">
+            <a href="/apps/pettery/docs/people/">People</a>
+        </div>
+        <p class="docside__group">The list</p>
+        <div class="docside__items">
+            <a href="/apps/pettery/docs/list/">The list</a>
+            <a href="/apps/pettery/docs/list/rainbow-bridge/">Rainbow Bridge</a>
+        </div>
+        <p class="docside__group">Groups and sharing</p>
+        <div class="docside__items">
+            <a href="/apps/pettery/docs/groups/">Groups</a>
+            <a href="/apps/pettery/docs/groups/sharing/">Sharing a group</a>
+            <a href="/apps/pettery/docs/groups/history/">Change history, and undo</a>
+            <a href="/apps/pettery/docs/groups/backup/">Back up and restore a group</a>
+        </div>
+        <p class="docside__group">Reference</p>
+        <div class="docside__items">
+            <a href="/apps/pettery/docs/reference/free-and-pro/">Free and Pro</a>
+            <a href="/apps/pettery/docs/reference/menus/">Menus and shortcuts</a>
+            <a href="/apps/pettery/docs/reference/messages/">Messages, and what they mean</a>
+        </div>
+    </div>
+</nav>
+
+<article class="doc">
+    <span class="doc__kind">The card</span>
+    <h1>Reminders</h1>
+<!-- /chrome:top -->
+    <p class="doc__lead">Pettery reminds you of the things that you should not forget: the next vaccination, each dose of a medicine, the next check-up and your pet's birthday. You choose once when reminders should come. If one entry needs a different time, you can give it its own.</p>
+
+    <h2>What Pettery reminds you of</h2>
+    <ul>
+        <li>the next vaccination,</li>
+        <li>each dose of a medicine,</li>
+        <li>each check-up after a treatment,</li>
+        <li>your pet's birthday, with the age it will be.</li>
+    </ul>
+    <p>
+        Pettery can remind you only if it knows the date. For a vaccination, turn on
+        <span class="ui">Next vaccination</span>. For a treatment, turn on
+        <span class="ui">Check-up</span>. Both switches are off when you add a new entry, so
+        remember to turn them on. See <a href="/apps/pettery/docs/card/records/">Vaccinations,
+        medications, treatments and notes</a>.
+    </p>
+    <p>
+        A pet that has passed away gets no reminders.
+    </p>
+
+    <h2>Choose when reminders come</h2>
+    <figure class="figure figure--wide">
+        <div class="shot shot--free" style="--w: 1200px">
+            <picture>
+                <source data-dark-source media="(prefers-color-scheme: dark)"
+                        srcset="/assets/img/apps/pettery/mac-reminders-dark.webp">
+                <img src="/assets/img/apps/pettery/mac-reminders.webp"
+                     alt="The Reminders window on the Mac: one day before, at 13:00, with a short text on what they apply to"
+                     width="2400" height="1720" loading="lazy">
+            </picture>
+        </div>
+        <figcaption>The reminder setting on the Mac. Here the time is changed to 13:00.</figcaption>
+    </figure>
+    <p>
+        Tap the group name at the top of the list, and choose
+        <span class="ui">Reminders…</span>. On the Mac you can also press
+        <span class="kbd">⌘,</span>. Here you choose two things:
+    </p>
+    <ul>
+        <li><span class="ui">Day</span>: <span class="ui">On the day</span>, or 1 to 7 days
+            before.</li>
+        <li><span class="ui">Time</span>: any time of the day.</li>
+    </ul>
+    <p>
+        At first, reminders come <b>one day before, at 19:00</b>. This gives you time to
+        prepare. For example, if the vaccination is on Friday, the reminder comes on Thursday at
+        19:00.
+    </p>
+
+    <h2>A different time for one entry</h2>
+    <p>
+        Some things need more notice, and some need none. So each vaccination, each treatment
+        and each medicine that repeats has its own <span class="ui">Reminder</span> line. You
+        see it when you change the entry. For the birthday, the line is on your pet's card.
+    </p>
+    <ul>
+        <li><span class="ui">Global</span> uses the day and the time that you chose for all
+            reminders. <span class="ui">Change…</span> opens that setting. A change there
+            applies to every entry that uses <span class="ui">Global</span>.</li>
+        <li><span class="ui">Custom</span> lets you choose a day and a time just for this
+            entry.</li>
+        <li><span class="ui">Off</span> means no reminder for this entry.</li>
+    </ul>
+    <p>
+        <b>Example.</b> For the yearly vaccination you have to book the vet a week ahead. So set
+        it to <span class="ui">Custom</span>, 7 days before. The daily tablet is given on the
+        day itself. So set it to <span class="ui">On the day</span>, at 8:00.
+    </p>
+    <p>
+        A small bell next to an entry means that its reminder is on. A bell with a line through
+        it means that it is off.
+    </p>
+    <p>
+        A medicine with only one dose has no Reminder line. Its reminder always comes at the
+        time that you chose for all reminders.
+    </p>
+
+    <h2>When you tap a reminder</h2>
+    <figure class="figure">
+        <div class="shot shot--free" style="--w: 468px">
+            <img src="/assets/img/apps/pettery/iphone-lock.webp"
+                 alt="The iPhone lock screen with three reminders from Pettery: Max has a birthday tomorrow and turns 6, Buddy has a medication dose tomorrow, and Luna has a vaccination tomorrow"
+                 width="936" height="1880" loading="lazy">
+        </div>
+        <figcaption>Three reminders on the lock screen: a birthday, a dose and a vaccination.</figcaption>
+    </figure>
+    <p>
+        Tap the notification, and Pettery opens the right pet's card, even if the pet is in
+        another group. If the reminder is about a vaccination, a medication or a treatment, that
+        entry opens too.
+    </p>
+
+    <h2>In a shared group</h2>
+    <p>
+        Your reminder settings belong to you. If you use iCloud, they are the same on all your
+        devices with the same Apple Account. The other people in a shared group choose their own
+        settings, and get their own reminders. If you turn a reminder off, it stays on for them.
+    </p>
+    <p>
+        You can set your own reminders even in a group where you can only look at the cards.
+    </p>
+
+    <h2>If a reminder does not come</h2>
+    <ul>
+        <li><b>Notifications are off.</b> Tap the group name, and choose
+            <span class="ui">Reminders…</span>. If Pettery may not send notifications, it tells
+            you so there. <span class="ui">Open Settings</span> takes you to the right place to
+            allow them.</li>
+        <li><b>There is no date to remind you of.</b> The vaccination has no next date, or the
+            check-up switch of the treatment is off.</li>
+        <li><b>The time had already passed when you saved.</b> For example, at 20:00 you add a
+            vaccination for tomorrow. Its reminder was due today at 19:00, so it is too late,
+            and the reminder does not come. In such a case, set this entry to
+            <span class="ui">Custom</span>, and choose <span class="ui">On the day</span>.</li>
+        <li><b>The reminder is off for this entry.</b> Look for a bell with a line through
+            it.</li>
+        <li><b>You made the change on another device.</b> The change has to come through iCloud
+            first. Open Pettery on this device. Without iCloud, each device has its own cards
+            and its own reminders.</li>
+    </ul>
+
+    <div class="note">
+        <span class="note__kind">Not more than 60 at once</span>
+        <p>
+            Apple lets an app plan only 64 notifications ahead on a device. So Pettery plans the
+            next 60 reminders, and adds the later ones as time goes on. If you have many daily
+            medicines, open Pettery now and then, so it can plan the next ones.
+        </p>
+    </div>
+<!-- chrome:bottom -->
+<nav class="docfeet" aria-label="Manual pages">
+    <a class="docfoot" href="/apps/pettery/docs/card/records/">
+        <span>Previous</span><b>Vaccinations, medications, treatments and notes</b>
+    </a>
+    <a class="docfoot docfoot--next" href="/apps/pettery/docs/people/">
+        <span>Next</span><b>People</b>
+    </a>
+</nav>
+</article>
+
+<aside class="docmap" data-docmap hidden>
+    <p class="docmap__head">On this page</p>
+</aside>
+
+</div>
+</main>
+
+<footer class="footer">
+    <div class="wrap wrap--wide">
+        <div class="footer__grid">
+            <div class="footer__brand">
+                <a class="brand" href="/">
+                    <picture class="brand__logo">
+                        <source data-dark-source media="(prefers-color-scheme: dark)"
+                                srcset="/assets/img/brand/DevNestLogoDark.svg">
+                        <img src="/assets/img/brand/DevNestLogo.svg" alt="DevNest" width="115" height="46">
+                    </picture>
+                </a>
+                <p class="footer__line">Mac software from Slovakia</p>
+            </div>
+
+            <div class="footer__links">
+                <div>
+                    <h5>Apps</h5>
+                    <ul>
+                        <li><a href="/apps/pettery/">Pettery</a>
+                            <ul class="footer__submenu">
+                                <li><a href="/apps/pettery/docs/">Manual</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="/apps/tracktiv/">Tracktiv</a></li>
+                        <li><a href="/apps/assetscout/">AssetScout</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="/company/">About DevNest</a></li>
+                        <li><a href="/support/">Support</a></li>
+                        <li><a href="/privacy/">Privacy policy</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer__bottom">
+            <span>© <span data-year>2026</span> DevNest s.r.o.</span>
+            <span class="mono">Made on a Mac, for the Mac.</span>
+        </div>
+    </div>
+</footer>
+
+<script src="/assets/js/site.js?v=91857e66" defer></script>
+</body>
+<!-- /chrome:bottom -->
+</html>

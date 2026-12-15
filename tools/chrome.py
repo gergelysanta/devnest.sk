@@ -210,6 +210,65 @@ MANUALS = {
                       "leaves your Mac."},
         ],
     },
+    "pettery": {
+        "intro": "Getting started",
+        "pages": [
+            {"slug": "", "title": "Welcome to Pettery",
+             "blurb": "What Pettery does for you and your pets, and where to start reading."},
+            {"slug": "first-pet/", "title": "Your first pet",
+             "blurb": "Your first steps with Pettery: the example cards, your first pet, and "
+                      "the reminder for its next vaccination."},
+            {"slug": "data/", "title": "Where your data lives",
+             "blurb": "Your cards are saved on your own device. iCloud is your choice: it keeps "
+                      "your devices the same and lets you share a group. Everything else works "
+                      "without it."},
+
+            {"slug": "card/information/", "title": "What is on the card", "group": "The card",
+             "blurb": "Everything that you can write on your pet's card, from its name and "
+                      "birthday to its passport and microchip."},
+            {"slug": "card/portrait/", "title": "Portraits and photos",
+             "blurb": "Choose a drawing for a card, or use a photo of your own pet."},
+            {"slug": "card/records/", "title": "Vaccinations, medications, treatments and notes",
+             "blurb": "How to keep your pet's vaccinations, medicines, vet visits and notes, "
+                      "and what to write in each."},
+            {"slug": "card/reminders/", "title": "Reminders",
+             "blurb": "What Pettery reminds you of, how to choose the day and the time, and "
+                      "what to check if a reminder does not come."},
+
+            {"slug": "people/", "title": "People", "group": "People",
+             "blurb": "Cards for the owners, the breeders and your vet, and why Pettery "
+                      "sometimes does not let you delete one."},
+
+            {"slug": "list/", "title": "The list", "group": "The list",
+             "blurb": "What you see when you open Pettery: the group name, pets and people, the "
+                      "search, and how to show only some cards."},
+            {"slug": "list/rainbow-bridge/", "title": "Rainbow Bridge",
+             "blurb": "How to keep the card of a pet that has passed away, and the rainbow on "
+                      "its picture."},
+
+            {"slug": "groups/", "title": "Groups", "group": "Groups and sharing",
+             "blurb": "When a second group helps, and how to add, rename or delete a group."},
+            {"slug": "groups/sharing/", "title": "Sharing a group",
+             "blurb": "How to share your pets' cards with your family or a pet sitter, and who "
+                      "can change them."},
+            {"slug": "groups/history/", "title": "Change history, and undo",
+             "blurb": "See who changed what, take back a mistake, and bring a card back to how "
+                      "it was."},
+            {"slug": "groups/backup/", "title": "Back up and restore a group",
+             "blurb": "Save a whole group to a file on the Mac, and bring it back from the file "
+                      "later."},
+
+            {"slug": "reference/free-and-pro/", "title": "Free and Pro", "group": "Reference",
+             "blurb": "What the free version gives you, what Pettery Pro adds, and how to get "
+                      "Pro on all your devices."},
+            {"slug": "reference/menus/", "title": "Menus and shortcuts",
+             "blurb": "Every item of the group menu, the keys on the Mac, and the finger "
+                      "movements on the iPhone and iPad."},
+            {"slug": "reference/messages/", "title": "Messages, and what they mean",
+             "blurb": "Every message that Pettery can show, why you see it, and what you can "
+                      "do."},
+        ],
+    },
 }
 
 # --------------------------------------------------------------------------
