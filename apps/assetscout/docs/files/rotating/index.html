@@ -29,7 +29,7 @@
      system font first and switches a moment later. -->
 <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/css/site.css?v=328cd09f">
+<link rel="stylesheet" href="/assets/css/site.css?v=8b596386">
 <link rel="stylesheet" href="/assets/css/themes.css?v=0910b94d">
 
 <!-- The stored appearance is applied before the first paint, so a visitor who
@@ -60,7 +60,14 @@
                 <img src="/assets/img/brand/DevNestLogo.svg" alt="DevNest" width="115" height="46">
             </picture>
             <span class="brand__sep" aria-hidden="true">/</span>
-            <span class="brand__product">AssetScout</span>
+            <span class="brand__product">
+                <picture class="appicon brand__icon">
+                    <source data-dark-source media="(prefers-color-scheme: dark)"
+                            srcset="/assets/img/apps/assetscout/icon-dark.svg">
+                    <img src="/assets/img/apps/assetscout/icon.svg" alt="" width="24" height="24">
+                </picture>
+                AssetScout
+            </span>
         </a>
 
         <nav class="nav__links" aria-label="Main">

@@ -29,7 +29,7 @@
      system font first and switches a moment later. -->
 <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/css/site.css?v=328cd09f">
+<link rel="stylesheet" href="/assets/css/site.css?v=8b596386">
 <link rel="stylesheet" href="/assets/css/themes.css?v=0910b94d">
 
 <!-- The stored appearance is applied before the first paint, so a visitor who
@@ -60,7 +60,14 @@
                 <img src="/assets/img/brand/DevNestLogo.svg" alt="DevNest" width="115" height="46">
             </picture>
             <span class="brand__sep" aria-hidden="true">/</span>
-            <span class="brand__product">AssetScout</span>
+            <span class="brand__product">
+                <picture class="appicon brand__icon">
+                    <source data-dark-source media="(prefers-color-scheme: dark)"
+                            srcset="/assets/img/apps/assetscout/icon-dark.svg">
+                    <img src="/assets/img/apps/assetscout/icon.svg" alt="" width="24" height="24">
+                </picture>
+                AssetScout
+            </span>
         </a>
 
         <div class="nav__cta" data-nav-cta>
@@ -179,11 +186,16 @@
 
 <section class="hero">
     <div class="wrap wrap--wide hero__inner">
-        <p class="eyebrow reveal">AssetScout for macOS</p>
+        <!-- chrome:app-title -->
+        <div class="apptitle reveal">
+            <h1 class="apptitle__name">AssetScout</h1>
+            <p class="apptitle__state"><em class="dot dot--shipping"></em>Available for macOS</p>
+        </div>
+        <!-- /chrome:app-title -->
 
-        <h1 class="h-display reveal" style="--delay: 60ms">
+        <p class="hero__tagline reveal" style="--delay: 60ms">
             You know when you made it.<br>Not where you put it.
-        </h1>
+        </p>
 
         <p class="hero__lead reveal" style="--delay: 140ms">
             AssetScout walks a folder — or a whole drive — and lays out every picture, video,

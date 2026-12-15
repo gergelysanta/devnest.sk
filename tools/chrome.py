@@ -29,6 +29,7 @@ A page can ask for a component anywhere in its own content. The marker names
 the component and can carry arguments. A marker must start its line:
 
     <!-- chrome:app-cards -->                  <!-- /chrome:app-cards -->
+    <!-- chrome:app-title -->                  <!-- /chrome:app-title -->
     <!-- chrome:store-badge assetscout -->     <!-- /chrome:store-badge -->
 
 The stylesheets have one kind of region, the dark colours for a visitor whose
@@ -62,7 +63,9 @@ ORIGIN = "https://devnest.sk"
 # amber beta, grey still being built. `summary` is the line in the header menu,
 # `card` the text of the app's card on the home page. `icon_dark` is optional.
 # `store` is the App Store link; the page's own badges and the header's copy
-# of them all come from it (see the store-badge component).
+# of them all come from it (see the store-badge component). `hero_state` is the
+# line under the app's name at the top of its own page, where it differs from
+# `state_label` (see the app-title component).
 APPS = [
     {
         "id": "pettery",
@@ -101,6 +104,7 @@ APPS = [
         "icon_dark": "/assets/img/apps/assetscout/icon-dark.svg",
         "state": "shipping",
         "state_label": "App Store",
+        "hero_state": "Available for macOS",
         "summary": "Finds the file when you know the date, not the folder.",
         "card": "Point it at a folder or a whole drive and it lays out every picture, "
                 "video, recording and document on it, in the order they were made. For "
@@ -571,8 +575,13 @@ def build_nav(meta):
     product = cta = ""
     if app_id:
         app = APP[app_id]
+        # On every page of an app, its manual included, the header shows the
+        # app's icon and name after the DevNest logo.
         product = ('\n            <span class="brand__sep" aria-hidden="true">/</span>'
-                   '\n            <span class="brand__product">%s</span>' % app["name"])
+                   '\n            <span class="brand__product">\n%s\n'
+                   '                %s\n            </span>'
+                   % (indent(app_icon(app, "appicon brand__icon", 24), "                "),
+                      app["name"]))
         if meta.get("nav_cta"):
             cta = "\n\n" + indent(
                 NAV_CTA.format(badge=indent(build_store_badge(meta, []), "    ")), "        ")
@@ -800,6 +809,24 @@ def build_store_badge(meta, args):
             '</a>') % app["store"]
 
 
+APPTITLE = """<div class="apptitle reveal">
+    <h1 class="apptitle__name">{name}</h1>
+    <p class="apptitle__state"><em class="dot dot--{state}"></em>{hero_state}</p>
+</div>"""
+
+
+def build_app_title(meta, args):
+    """The top of an app's own page: its name as the page's <h1>, and its
+    state. The name is the largest text on the page, so a visitor who lands
+    here from a search sees at once which app the page is about. The app's
+    icon is in the header, before its name (see build_nav)."""
+    app = APP[args[0] if args else meta["app"]]
+    return APPTITLE.format(
+        name=app["name"],
+        state=app["state"],
+        hero_state=app.get("hero_state", app["state_label"]))
+
+
 APPCARD = """<a class="appcard reveal" href="{url}" data-app="{id}"{delay}>
     <div class="appcard__top">
 {app_icon}
@@ -838,6 +865,7 @@ COMPONENTS = {
     "bottom": build_bottom,
     "store-badge": build_store_badge,
     "app-cards": build_app_cards,
+    "app-title": build_app_title,
 }
 
 REGION = re.compile(

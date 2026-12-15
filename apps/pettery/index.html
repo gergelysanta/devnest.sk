@@ -29,7 +29,7 @@
      system font first and switches a moment later. -->
 <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/css/site.css?v=328cd09f">
+<link rel="stylesheet" href="/assets/css/site.css?v=8b596386">
 <link rel="stylesheet" href="/assets/css/themes.css?v=0910b94d">
 
 <!-- The stored appearance is applied before the first paint, so a visitor who
@@ -60,7 +60,14 @@
                 <img src="/assets/img/brand/DevNestLogo.svg" alt="DevNest" width="115" height="46">
             </picture>
             <span class="brand__sep" aria-hidden="true">/</span>
-            <span class="brand__product">Pettery</span>
+            <span class="brand__product">
+                <picture class="appicon brand__icon">
+                    <source data-dark-source media="(prefers-color-scheme: dark)"
+                            srcset="/assets/img/apps/pettery/icon-256-dark.png">
+                    <img src="/assets/img/apps/pettery/icon-256.png" alt="" width="24" height="24">
+                </picture>
+                Pettery
+            </span>
         </a>
 
         <nav class="nav__links" aria-label="Main">
@@ -172,11 +179,16 @@
 
 <section class="hero">
     <div class="wrap wrap--wide hero__inner">
-        <p class="eyebrow reveal">Pettery · Coming soon</p>
+        <!-- chrome:app-title -->
+        <div class="apptitle reveal">
+            <h1 class="apptitle__name">Pettery</h1>
+            <p class="apptitle__state"><em class="dot dot--building"></em>Coming soon</p>
+        </div>
+        <!-- /chrome:app-title -->
 
-        <h1 class="h-display reveal" style="--delay: 60ms">
+        <p class="hero__tagline reveal" style="--delay: 60ms">
             Everything about your pets.<br>In one place.
-        </h1>
+        </p>
 
         <p class="hero__lead reveal" style="--delay: 140ms">
             Pettery keeps a card for every pet: its chip and passport, its vaccinations,

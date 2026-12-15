@@ -374,7 +374,22 @@ code { font-family: var(--font-mono); font-size: .92em; }
 .brand__logo { display: block; }
 .brand__logo img { display: block; height: 46px; width: auto; }
 .brand__sep     { color: var(--muted); font-weight: 400; }
-.brand__product { color: var(--muted); font-weight: 500; }
+.brand__product {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    color: var(--muted);
+    font-weight: 500;
+}
+/* The app's icon before its name, on the app's own pages. The corner is the
+   same share of the width as the 11px corner of the 46px icon on the home
+   page's app cards. */
+.brand__icon {
+    display: block;
+    flex: none;
+    width: 24px; height: 24px;
+    border-radius: 24%;
+}
 
 .nav__links {
     display: flex;
@@ -610,6 +625,17 @@ html:not(.js) .sheet[hidden] { display: none; }
     .nav__cta ~ .appearance { margin-left: auto; }
 }
 
+/* On a phone the app's icon and name after the logo make the header too
+   wide. Measured at 375px on an AssetScout page, the longest name, the row
+   needed 395px. A 40px logo (100px wide instead of 115px) and a .8rem gap
+   bring it to 375px, measured: the burger keeps its full right margin.
+   At 360px the burger moves 8px into the margin, but the page still does
+   not scroll sideways. */
+@media (max-width: 419px) {
+    .nav__inner { gap: .8rem; }
+    .brand__logo img { height: 40px; }
+}
+
 /* --------------------------------------------------------------------------
    5. Buttons
    -------------------------------------------------------------------------- */
@@ -767,6 +793,49 @@ html:not(.js) .sheet[hidden] { display: none; }
 
 .hero .eyebrow { justify-content: center; }
 .hero h1 { max-width: 19ch; margin: 0 auto 1.35rem; }
+
+/* The top of an app's own page (the app-title component in tools/chrome.py).
+   The app's name is the <h1> and the largest text on the page. Its icon is
+   in the header, before the name there. The sentence
+   that used to be the headline follows it, smaller, as .hero__tagline.
+   Every size here stops growing at 1200px, the same width as .hero__lead
+   below (see there). For example, the name reaches 5.4rem at
+   5.4*16/0.072 = 1200px. */
+.apptitle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: clamp(1.4rem, 2.5vw, 1.9rem);
+}
+.hero .apptitle__name {
+    max-width: none;
+    margin: 0;
+    font-size: clamp(3rem, 7.2vw, 5.4rem);
+    letter-spacing: -.045em;
+    line-height: 1;
+}
+.apptitle__state {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    margin-top: .9rem;
+    font-family: var(--font-mono);
+    font-size: .71rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+.hero__tagline {
+    max-width: 24ch;
+    margin: 0 auto 1.35rem;
+    font-size: clamp(1.45rem, 3vw, 2.25rem);
+    font-weight: 600;
+    letter-spacing: -.03em;
+    line-height: 1.15;
+    text-wrap: balance;
+    color: var(--ink);
+}
+
 .hero__lead {
     max-width: 58ch;
     margin-inline: auto;
