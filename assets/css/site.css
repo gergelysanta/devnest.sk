@@ -727,6 +727,9 @@ html:not(.js) .sheet[hidden] { display: none; }
 
 .section { position: relative; padding-block: clamp(4rem, 8vw, 7.5rem); }
 .section--alt { background: var(--bg-2); border-block: 1px solid var(--line); }
+/* The footer has its own line on top. Without this rule, a page that ends with
+   such a section would show two lines right next to each other. */
+main > .section--alt:last-child { border-bottom: 0; }
 .section--tight { padding-block: clamp(3rem, 5vw, 4.5rem); }
 
 .section__head { max-width: 46rem; margin-bottom: clamp(2.2rem, 4.5vw, 3.5rem); }
