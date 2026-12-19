@@ -1020,8 +1020,9 @@ html:not(.js) .sheet[hidden] { display: none; }
 
    One figure, shown on several devices. Each device is a panel with
    data-device and data-label. site.js builds the row of tabs from the panels,
-   so the page only writes the panels. Without JavaScript the first panel is
-   shown and the others stay hidden.
+   so the page only writes the panels. It first shows the panel of the
+   visitor's own device, if there is one. Without JavaScript the first panel
+   is shown and the others stay hidden.
 
    Only the chosen panel takes space, so the tabs always sit right above
    the picture. Sharing one cell would make every figure as tall as its

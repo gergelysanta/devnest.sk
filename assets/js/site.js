@@ -55,6 +55,22 @@
         button.setAttribute("aria-expanded", state ? "true" : "false");
     }
 
+    /* The visitor's device: "iphone", "ipad", "mac", or "" for anything else.
+       The names are the same as the data-device names in the markup. An
+       Android phone counts as an iPhone and an Android tablet as an iPad,
+       because those are the closest screens.
+
+       An iPad in desktop mode says it is a Mac. It has a touch screen, and a
+       Mac does not, so maxTouchPoints tells them apart. */
+    function visitorDevice() {
+        var agent = navigator.userAgent;
+        if (/iPhone|iPod/.test(agent)) return "iphone";
+        if (/iPad/.test(agent)) return "ipad";
+        if (/Android/.test(agent)) return /Mobile/.test(agent) ? "iphone" : "ipad";
+        if (/Mac/.test(navigator.platform)) return navigator.maxTouchPoints < 2 ? "mac" : "ipad";
+        return "";
+    }
+
     /* Calls write(element, box, viewportHeight) for every element of the
        selector that is on screen or near it, as the page scrolls. Both kinds
        of drift at the end of this file are built on it. */
@@ -583,14 +599,10 @@
        app straight away, instead of a web page with a second button on it.
        target="_blank" goes, because a custom scheme in a new tab leaves an
        empty tab behind.
-
-       An iPad in desktop mode also says "Mac" in navigator.platform. It has
-       a touch screen, and a Mac does not, so maxTouchPoints tells them apart.
        ---------------------------------------------------------------------- */
 
     function setupStoreLinks() {
-        var mac = /Mac/.test(navigator.platform) && navigator.maxTouchPoints < 2;
-        if (!mac) return;
+        if (visitorDevice() !== "mac") return;
 
         each(document.querySelectorAll('.store-badge[href^="https://apps.apple.com/"]'), function (a) {
             a.href = a.href.replace(/^https:/, "macappstore:");
@@ -606,9 +618,13 @@
        The tabs are built here, so the page writes them once per panel and
        never by hand.
 
-       A choice applies to every switcher on the page that has that device,
-       so a visitor who picks iPhone sees the iPhone everywhere. A switcher
-       without that device keeps what it shows.
+       At first a switcher shows the visitor's own device. An iPad falls back
+       to the Mac panel, because the Mac layout is closer to a tablet than the
+       iPhone layout is. If there is no matching panel, the first panel in the
+       markup is shown.
+
+       A choice applies to every switcher on the page with the same tabs, so a
+       visitor who picks iPhone under one feature sees it under all of them.
        ---------------------------------------------------------------------- */
 
     function setupDevices() {
@@ -616,6 +632,13 @@
         if (!figures.length) return;
 
         var switchers = [];
+        var device = visitorDevice();
+        var preferred = device === "ipad" ? ["ipad", "mac"] : [device];
+
+        function initial(switcher) {
+            return preferred.filter(function (id) { return switcher.panels[id]; })[0]
+                || switcher.order[0];
+        }
 
         function select(switcher, id, focus) {
             if (!switcher.panels[id]) return;
@@ -695,7 +718,7 @@
             switcher.key = switcher.order.join(" ");
             figure.insertBefore(bar, figure.firstChild);
             switchers.push(switcher);
-            select(switcher, switcher.order[0], false);
+            select(switcher, initial(switcher), false);
         });
     }
 
