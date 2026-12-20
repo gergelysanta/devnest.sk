@@ -599,6 +599,9 @@
        app straight away, instead of a web page with a second button on it.
        target="_blank" goes, because a custom scheme in a new tab leaves an
        empty tab behind.
+
+       An app for the Mac, iPhone and iPad has the App Store badge in the
+       markup. On a Mac it becomes the Mac App Store badge.
        ---------------------------------------------------------------------- */
 
     function setupStoreLinks() {
@@ -607,6 +610,12 @@
         each(document.querySelectorAll('.store-badge[href^="https://apps.apple.com/"]'), function (a) {
             a.href = a.href.replace(/^https:/, "macappstore:");
             a.removeAttribute("target");
+        });
+
+        each(document.querySelectorAll("[data-mac-badge]"), function (img) {
+            img.src = img.getAttribute("data-mac-badge");
+            img.alt = "Download on the Mac App Store";
+            img.width = 156;   /* the width of Apple's file; the App Store one is 120 */
         });
     }
 

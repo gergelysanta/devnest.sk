@@ -108,7 +108,8 @@ start its line, and the script fills it in:
 ```
 
 `store-badge` is Apple's badge linked to the page's app, or to the app the
-marker names. `app-cards` is a card per app.
+marker names. An app with `"store_ios": True` shows the App Store badge, and the
+Mac App Store badge to a visitor on a Mac. `app-cards` is a card per app.
 
 An icon is pointed at, not copied. Its size and line weight come from the CSS
 of the place it sits in:

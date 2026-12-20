@@ -63,7 +63,8 @@ ORIGIN = "https://devnest.sk"
 # amber beta, grey still being built. `summary` is the line in the header menu,
 # `card` the text of the app's card on the home page. `icon_dark` is optional.
 # `store` is the App Store link; the page's own badges and the header's copy
-# of them all come from it (see the store-badge component). `hero_state` is the
+# of them all come from it (see the store-badge component). `store_ios` says
+# that the same listing also has an iPhone and iPad app. `hero_state` is the
 # line under the app's name at the top of its own page, where it differs from
 # `state_label` (see the app-title component).
 APPS = [
@@ -73,10 +74,12 @@ APPS = [
         "url": "/apps/pettery/",
         "icon": "/assets/img/apps/pettery/icon-256.png",
         "icon_dark": "/assets/img/apps/pettery/icon-256-dark.png",
-        # Not in the App Store yet, so there is no `store` link and no badge.
-        # Add `store` here when the listing exists.
-        "state": "building",
-        "state_label": "Coming soon",
+        # One listing for the iPhone, the iPad and the Mac.
+        "store": "https://apps.apple.com/app/pettery/id6748728643",
+        "store_ios": True,
+        "state": "shipping",
+        "state_label": "App Store",
+        "hero_state": "Available on the App Store",
         "summary": "Your pets' papers and health, in one place.",
         "card": "A card for every pet: its chip and passport, its vaccinations, treatments "
                 "and medications, and the people around it. Shared with your family "
@@ -313,6 +316,7 @@ PAGES = {
     "apps/pettery/index.html": {
         "url": "/apps/pettery/",
         "app": "pettery",
+        "nav_cta": True,
         "title": "Pettery — everything about your pets, in one place · DevNest",
         "description": "Pettery keeps a card for every pet: chip and passport numbers, "
                        "vaccinations, treatments, medications and notes, and the owners, "
@@ -800,13 +804,23 @@ def build_bottom(meta, args):
 # --------------------------------------------------------------------------
 
 def build_store_badge(meta, args):
-    """Apple's Mac App Store badge, linked to the app's listing. The page's
-    own app, or the app named in the marker."""
+    """Apple's store badge, linked to the app's listing. The page's own app,
+    or the app named in the marker.
+
+    An app for the Mac only has the Mac App Store badge. An app that is also
+    for iPhone and iPad has the App Store badge, and site.js changes it to the
+    Mac one when the visitor is on a Mac (see setupStoreLinks)."""
     app = APP[args[0] if args else meta["app"]]
+    mac = "/assets/img/badges/download-on-the-mac-app-store.svg"
+    if app.get("store_ios"):
+        image = ('    <img src="/assets/img/badges/download-on-the-app-store.svg"\n'
+                 '         data-mac-badge="%s"\n'
+                 '         alt="Download on the App Store" width="120" height="40">\n' % mac)
+    else:
+        image = ('    <img src="%s"\n'
+                 '         alt="Download on the Mac App Store" width="156" height="40">\n' % mac)
     return ('<a class="store-badge" href="%s" target="_blank" rel="noopener">\n'
-            '    <img src="/assets/img/badges/download-on-the-mac-app-store.svg"\n'
-            '         alt="Download on the Mac App Store" width="156" height="40">\n'
-            '</a>') % app["store"]
+            '%s</a>') % (app["store"], image)
 
 
 APPTITLE = """<div class="apptitle reveal">
